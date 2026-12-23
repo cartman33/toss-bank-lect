@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 public class Task02 {
     public static void main(String[] args) {
+
         System.out.println("============== 자판기 ==============\n" +
                 "[1]콜라 : 500, [2]사이다 : 500, [3]환타 : 300, [4]물 : 200, [5]돈 넣기, [6]종료\n" +
                 "현재 금액 : 0\n" +
