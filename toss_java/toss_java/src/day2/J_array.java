@@ -168,6 +168,6 @@ public class J_array {
 
 
     public static void main(String[] args) {
-        exam8();
+        exam7();
     }
 }
