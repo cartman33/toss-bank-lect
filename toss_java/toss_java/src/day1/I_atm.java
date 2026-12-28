@@ -2,7 +2,7 @@ package day1;
 
 import java.util.Scanner;
 
-public class Practice { //클래스 안에 함수 만들어야됨
+public class I_atm { //클래스 안에 함수 만들어야됨
 
     //비밀번호와 잔액은 1234, 500으로 상수 설정
     static final int PASSWORD = 1234, FEE = 500;
