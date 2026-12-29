@@ -44,6 +44,9 @@ public class Q_selection_sort {
             int temp = arr[i];
             arr[i] = arr[compareIdx];
             arr[compareIdx] = temp;
+
+            System.out.print((i+1 + "회전 : "));
+            printArray(arr);
         }
     }
 

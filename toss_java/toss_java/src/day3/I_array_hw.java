@@ -90,14 +90,12 @@ public class I_array_hw {
         System.out.println("주사위 " + TRY_CNT + "번 굴리기");
         for (int i = 0; i < dice_str.length; i++) {
             System.out.print(i+1 + " : " + dice_str[i] + "번 ");
-            System.out.print("*");
             for(int j = 0; j < dice_str[i]/10; j++) { //dice_str[i] 의 값 /10 만큼 *을 출력하게끔 함
                 System.out.print("*");
             }
             System.out.println();
         }
     }
-
 
     public static void main(String[] args) {
         int[] str = {85, 92, 78, 64, 99, 71, 88};
@@ -113,5 +111,7 @@ public class I_array_hw {
         int[] dice_str = new int[6];
         dice(dice_str);
         print_dice(dice_str);
+
+        System.out.println("합계 : " + sum_str(dice_str) + "번");
     }
 }
