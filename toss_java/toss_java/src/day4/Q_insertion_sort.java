@@ -30,7 +30,7 @@ public class Q_insertion_sort {
         for (int i = 1; i < arr.length; i++) {
             int key = arr[i]; //0번째 말고 1번째 key로 대입
             int j = i - 1; //i -1 번
-            while (j >= 0) {//i - 1만큼   
+            while (j >= 0) {//i - 1만큼
 
                 compareCnt++;
 
