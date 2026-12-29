@@ -5,6 +5,11 @@ import java.util.Scanner;
 
 public class I_binggo {
 
+    // [요구사항]
+    // 5x5판에 1~25를 중복 없이 랜덤으로 채운다
+    //번호를 입력하면 판에서 지운다
+    //가로, 세로, 대각선 빙고를 세고 3줄이 되면 승리
+
     static int trycount = 0;
 
     /*
@@ -34,9 +39,11 @@ public class I_binggo {
             }
         }
 
+        //섞는 횟수 만큼 섞어주기
         for (int i = 0; i < sf; i++) {
             int temp = 0;
 
+            //배열 인덱스 0~4 사이에 난수 즉 난수 배열 인덱스 부여
             int x1 = random.nextInt(5);
             int y1 = random.nextInt(5);
             int x2 = random.nextInt(5);
@@ -110,7 +117,7 @@ public class I_binggo {
             }
         }
 
-        //아래 대각 확인
+        //위 대각 확인
         int temp2 = 0;
         for (int j = binggo.length - 1; j >= 0; j--) {
 
@@ -136,7 +143,6 @@ public class I_binggo {
             System.out.println();
         }
     }
-
 
     public static void main(String[] args) {
         int correct = 0;
