@@ -1,0 +1,54 @@
+package day4;
+
+public class Q_binary_search {
+
+    static int lineCompareCnt = 0; //선형 비교 횟수
+    static int binaryCompareCnt = 0; //이진 비교 횟수
+
+    //번호 전달 및 선형, 이진 함수에 전달
+    public static void search(int[] arr, int target) {
+        System.out.printf("[%d 찾기]\n", target);
+        binarySearch(arr, target);
+    }
+
+    //선형 탐색, search에서 받은 배열과 target 받기
+    public static int linearSearch(int[] arr, int target) {
+        lineCompareCnt = 0; // 비교횟수
+
+        for (int i = 0; i < arr.length; i++) {
+            lineCompareCnt++;
+            if (arr[i] == target) {
+                return i; //인덱스를 돌려줌
+            }
+        }
+        return -1; //값이 없으면 -1을 돌려줌
+    }
+
+    //이진 탐색, search에서 받은 배열과 target 받기
+    public static int binarySearch(int[] arr, int target) {
+
+        binaryCompareCnt = 0; //비교 횟수
+
+        int low = 0; //첫 번째 인덱스
+        int high = arr.length - 1; //마지막 인덱스
+
+        while (low <= high) { // low가 high보다 작을때까지 반복
+            int mid = (low + high) / 2; //중간 인덱스 mid
+            binaryCompareCnt++; //비교 횟수 증가
+            if (arr[mid] == target) { //찾는 값과 중간값이[중간값 인덱스] 가 같다면
+            } else if (arr[mid] < target) { //찾는 값보다 작다면 첫 번째 인덱스를 늘리기
+                low = mid + 1;
+            } else { //찾는 값이 high보다 작다면 마지막 인덱스를 줄이기
+                high = mid - 1;
+            }
+        }
+        return -1; //값이 없으면 -1을 돌려줌
+    }
+
+
+    public static void main(String[] args) {
+        int[] arr = {3, 8, 15, 21, 34, 42, 57, 63, 78, 91};
+
+        search(arr, 63);
+    }
+}
