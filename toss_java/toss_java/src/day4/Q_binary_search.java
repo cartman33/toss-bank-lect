@@ -8,8 +8,16 @@ public class Q_binary_search {
     //main에서 받은 배열과 target을 받고, 각각의 선형, 이진 탐색 로직에 보냄, 각각에선 i 인덱스를 받음
     public static void search(int[] arr, int target) {
         System.out.printf("[%d 찾기]\n", target);
-        System.out.printf("선형 탐색 : 인덱스 : %d, %d번 비교\n", linearSearch(arr, target), lineCompareCnt);
-        System.out.printf("이진 탐색 : 인덱스 : %d, %d번 비교\n", binarySearch(arr, target), binaryCompareCnt);
+
+        int linearSearchIdx = linearSearch(arr, target);
+        int binarySearchIdx = binarySearch(arr, target);
+
+        System.out.printf("선형 탐색 : 인덱스 : %d, %d번 비교\n", linearSearchIdx, lineCompareCnt);
+        System.out.printf("이진 탐색 : 인덱스 : %d, %d번 비교\n", binarySearchIdx, binaryCompareCnt);
+    }
+
+    public static void round_print(int low, int mid, int high, int[] arr) {
+        System.out.println("    low : " + low + " mid : " + mid + " high : " + high + " -> " + arr[mid]);
     }
 
     //선형 탐색, search에서 받은 배열과 target 받기
@@ -33,8 +41,9 @@ public class Q_binary_search {
         int low = 0; //첫 번째 인덱스
         int high = arr.length - 1; //마지막 인덱스
 
-        while (low <= high) { // low가 high보다 작을때까지 반복
+        while (low <= high) {// low가 high보다 작을때까지 반복
             int mid = (low + high) / 2; //중간 인덱스 mid
+            round_print(low, mid, high, arr); //반복문이 돌면서 low, mid, high, 배열인덱스 값 전달 = 회차 출력
             binaryCompareCnt++; //비교 횟수 증가
             if (arr[mid] == target) {//찾는 값과 중간값이[중간값 인덱스] 가 같다면
                 return mid;
