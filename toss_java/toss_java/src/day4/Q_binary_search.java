@@ -1,5 +1,7 @@
 package day4;
 
+import java.util.Scanner;
+
 public class Q_binary_search {
 
     static int lineCompareCnt = 0; //선형 비교 횟수
@@ -56,10 +58,39 @@ public class Q_binary_search {
         return -1; //값이 없으면 -1을 돌려줌
     }
 
+    public static void binaryupdowngame() { //binary와 동일하게 진행
+        Scanner sc = new Scanner(System.in);
+
+        int low = 0;
+        int high = 100; //1 ~ 100까지라
+        int count = 0; //질문 횟수
+
+        System.out.println("1 ~ 100 중 숫자 하나를 마음속으로 정하세요.");
+        while (low <= high) { //binarysearch와 동일하게
+            count++;
+            int mid = (low + high) / 2;
+            System.out.printf("컴퓨터 : %d 인가요? [1]UP [2]DOWN [3]정답\n", mid);
+            int n = sc.nextInt();
+
+            if (n == 3) { //정답
+                System.out.printf("컴퓨터가 %d 번 만에 맞혔습니다!", count);
+                return;
+            } else if (n == 2) { //down
+                high = mid - 1; //중간보다 1 작은 값으로 설정
+            } else if (n == 1) { //up
+                low = mid + 1; //중간보다 1 큰 값으로 설정해야 커지고, 작아짐
+            }
+        }
+        System.out.println("답을 잘못 알려주신 것 같아요.");
+    }
+
 
     public static void main(String[] args) {
         int[] arr = {3, 8, 15, 21, 34, 42, 57, 63, 78, 91};
 
         search(arr, 63); //search에 배열과 target 전달
+        search(arr, 3);
+        search(arr, 50);
+        binaryupdowngame();
     }
 }
